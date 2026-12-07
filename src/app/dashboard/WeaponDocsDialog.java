@@ -17,7 +17,7 @@ public class WeaponDocsDialog extends BaseDocsDialog {
     private static final Color CYAN_ACCENT = new Color(66, 153, 225);
 
     public WeaponDocsDialog(Frame parent) {
-        super(parent, "Hồ Sơ Vũ Khí & Khí Tài Chiến Dịch 1975", 1020, 680);
+        super(parent, "Hồ Sơ Vũ Khí & Khí Tài Chiến Dịch 1975", 1120, 680);
     }
 
     @Override
@@ -112,10 +112,6 @@ public class WeaponDocsDialog extends BaseDocsDialog {
                 + "</td>"
                 + "</tr>"
                 + "</table>"
-
-                + "<br><div style='background-color: #2D3748; padding: 10px; border-left: 4px solid #4299E1; border-radius: 4px; font-size: 12px;'>"
-                + "💡 <b>Mẹo luyện tập:</b> Bạn có thể bấm nút <b>'Vào Chơi Minigame Bắn Súng'</b> bên dưới để thử tài ngắm bắn và điều khiển pháo phòng thủ!"
-                + "</div>"
                 + "</body></html>";
 
         textPane.setText(html);
@@ -148,7 +144,7 @@ public class WeaponDocsDialog extends BaseDocsDialog {
 
     @Override
     protected String getGameButtonText() {
-        return "🎯 Vào Chơi Minigame Bắn Súng";
+        return null;
     }
 
     @Override

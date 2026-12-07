@@ -82,7 +82,6 @@ public class DashboardPanel extends JPanel implements Scene {
 
     private InteractiveItem cabinetItem;
     private InteractiveItem weaponDocsButtonItem;
-    private InteractiveItem weaponGameButtonItem;
 
     // Các nút điều khiển độc lập trên Dashboard
     private InteractiveItem turnButtonItem;
@@ -165,15 +164,7 @@ public class DashboardPanel extends JPanel implements Scene {
                 new Rectangle(540, 310, 200, 36),
                 this::openWeaponDocs);
 
-        weaponGameButtonItem = new InteractiveItem(
-                "btn_weapon_game",
-                "🎯 Vào Trường Bắn Pháo",
-                "Chuyển sang Minigame Bắn Súng",
-                new Rectangle(540, 355, 200, 36),
-                () -> SceneManager.getInstance().switchScene("SHOOTER_GAME"));
-
         exhibit180Items.add(weaponDocsButtonItem);
-        exhibit180Items.add(weaponGameButtonItem);
         exhibit180Items.add(cabinetItem);
         itemsByView.put(ViewDirection.EXHIBIT_180_VIEW, exhibit180Items);
 
@@ -247,7 +238,7 @@ public class DashboardPanel extends JPanel implements Scene {
                 tankItem.setHovered(true);
             }
         } else if (currentDirection == ViewDirection.EXHIBIT_180_VIEW) {
-            boolean anyCabinetChildHovered = weaponDocsButtonItem.isHovered() || weaponGameButtonItem.isHovered();
+            boolean anyCabinetChildHovered = weaponDocsButtonItem.isHovered();
             if (anyCabinetChildHovered) {
                 cabinetItem.setHovered(true);
             }
@@ -570,17 +561,6 @@ public class DashboardPanel extends JPanel implements Scene {
         g2d.setColor(docsHover ? Color.BLACK : Color.WHITE);
         g2d.setFont(new Font("SansSerif", Font.BOLD, 12));
         g2d.drawString(weaponDocsButtonItem.getName(), docsBounds.x + 14, docsBounds.y + 23);
-
-        Rectangle gameBounds = weaponGameButtonItem.getBounds();
-        boolean gameHover = weaponGameButtonItem.isHovered();
-        g2d.setColor(gameHover ? new Color(37, 99, 235) : new Color(30, 58, 138));
-        g2d.fillRoundRect(gameBounds.x, gameBounds.y, gameBounds.width, gameBounds.height, 8, 8);
-        g2d.setColor(gameHover ? Color.WHITE : new Color(96, 165, 250));
-        g2d.drawRoundRect(gameBounds.x, gameBounds.y, gameBounds.width, gameBounds.height, 8, 8);
-
-        g2d.setColor(Color.WHITE);
-        g2d.setFont(new Font("SansSerif", Font.BOLD, 12));
-        g2d.drawString(weaponGameButtonItem.getName(), gameBounds.x + 18, gameBounds.y + 23);
     }
 
     public static void main(String[] args) {

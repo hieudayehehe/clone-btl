@@ -110,17 +110,21 @@ public abstract class BaseDocsDialog extends JDialog {
         JPanel footer = new JPanel(new FlowLayout(FlowLayout.RIGHT, 12, 0));
         footer.setBackground(BG_DARK);
 
-        JButton playBtn = new JButton(getGameButtonText());
-        playBtn.setFont(new Font("SansSerif", Font.BOLD, 14));
-        playBtn.setBackground(getGameButtonColor());
-        playBtn.setForeground(Color.BLACK);
-        playBtn.setFocusPainted(false);
-        playBtn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        playBtn.setPreferredSize(new Dimension(270, 42));
-        playBtn.addActionListener(e -> {
-            dispose();
-            SceneManager.getInstance().switchScene(getGameSceneTarget());
-        });
+        String gameButtonText = getGameButtonText();
+        if (gameButtonText != null && !gameButtonText.isBlank()) {
+            JButton playBtn = new JButton(gameButtonText);
+            playBtn.setFont(new Font("SansSerif", Font.BOLD, 14));
+            playBtn.setBackground(getGameButtonColor());
+            playBtn.setForeground(Color.BLACK);
+            playBtn.setFocusPainted(false);
+            playBtn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            playBtn.setPreferredSize(new Dimension(270, 42));
+            playBtn.addActionListener(e -> {
+                dispose();
+                SceneManager.getInstance().switchScene(getGameSceneTarget());
+            });
+            footer.add(playBtn);
+        }
 
         JButton closeBtn = new JButton("Đóng (ESC)");
         closeBtn.setFont(new Font("SansSerif", Font.PLAIN, 14));
@@ -131,7 +135,6 @@ public abstract class BaseDocsDialog extends JDialog {
         closeBtn.setPreferredSize(new Dimension(120, 42));
         closeBtn.addActionListener(e -> dispose());
 
-        footer.add(playBtn);
         footer.add(closeBtn);
 
         return footer;
